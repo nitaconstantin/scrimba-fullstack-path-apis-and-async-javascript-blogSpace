@@ -32,4 +32,28 @@ document.getElementById("new-post").addEventListener("submit", function(e) {
         body: postBody
     }
     console.log(data)
+     /**
+     * Challenge: Update the DOM with the new blog entry
+     */
+    fetch('https://apis.scrimba.com/jsonplaceholder/posts', {
+        'method': "POST",
+        'body': JSON.stringify(data),
+        'headers': {
+            'Content-Type': 'application/json'
+        }
+    })
+        .then(res => res.json())
+        .then(data => {
+            const newPost = {
+                title: data.title,
+                body: data.body
+            }
+            const newPostItem = `
+                <h3>${data.title}</h3>
+                <p>${data.body}</p>
+                <hr />
+            `
+            document.getElementById("blog-list").innerHTML += newPostItem
+
+        })
 })
