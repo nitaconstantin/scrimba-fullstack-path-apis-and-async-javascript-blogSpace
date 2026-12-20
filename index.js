@@ -9,9 +9,20 @@ properties of the first 5 posts on the browser page.
  * Loop over the items creating a string of HTML elements you 
    can then put into the div with `innerHTML`
  */
+const postsContainer = document.getElementById('postsContainer')
 fetch('https://apis.scrimba.com/jsonplaceholder/posts')
     .then(res => res.json())
     .then(data => {
-        const postsArr = data.slice(0, 5);
-        console.log(postsArr);
+        const postsArray = data.slice(0, 5);
+        let arrayList = '';
+        postsArray.forEach(post => {
+            arrayList += `
+                <div>
+                    <h1>${post.title}</h1>
+                    <div class="post-body">${post.body}</div>
+                </div>
+            `
+        })
+
+        postsContainer.innerHTML = arrayList;
     })
