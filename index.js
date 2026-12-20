@@ -1,28 +1,14 @@
-/**
- Challenge:
-
- With the 5 blog post objects, display the `title` and `body`
-properties of the first 5 posts on the browser page.
- 
- Hints: 
- * Create a `div` in the HTML file to store these items
- * Loop over the items creating a string of HTML elements you 
-   can then put into the div with `innerHTML`
- */
-const postsContainer = document.getElementById('postsContainer')
-fetch('https://apis.scrimba.com/jsonplaceholder/posts')
+fetch("https://apis.scrimba.com/jsonplaceholder/posts")
     .then(res => res.json())
     .then(data => {
-        const postsArray = data.slice(0, 5);
-        let arrayList = '';
-        postsArray.forEach(post => {
-            arrayList += `
-                <div>
-                    <h1>${post.title}</h1>
-                    <div class="post-body">${post.body}</div>
-                </div>
+        const postsArr = data.slice(0, 5)
+        let html = ""
+        for (let post of postsArr) {
+            html += `
+                <h3>${post.title}</h3>
+                <p>${post.body}</p>
+                <hr />
             `
-        })
-
-        postsContainer.innerHTML = arrayList;
+        }
+        document.getElementById("blog-list").innerHTML = html
     })
